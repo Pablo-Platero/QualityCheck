@@ -1,0 +1,226 @@
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:"Poppins", system-ui, sans-serif;
+  background: linear-gradient(135deg,#c9e5f9 0%,#e2f3fa 50%,#bfd1f6 100%);
+}
+.main-container{
+  max-width:1100px;
+  margin:0 auto;
+  padding: clamp(18px,2.5vw,28px);
+}
+
+.app-header{
+  text-align:center;
+  margin-bottom: clamp(14px,2.5vw,22px);
+}
+.app-header h1{
+  margin:0 0 6px 0;
+  font-size:clamp(28px,4vw,40px);
+  font-weight:800;
+  background: linear-gradient(90deg,#2b4899,#2aef5b,#072999);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.app-header p{
+  margin:0;
+  color:#64748b;
+  font-size:1rem;
+}
+
+/* Tarjetas base  */
+.card{
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 6px 14px rgba(15,23,42,.07);
+  padding: clamp(16px,2.2vw,20px);
+}
+
+/*  Upload centrado  */
+.upload-form.card{
+  max-width: 1030px;        /* ancho cómodo y centrado */
+  width: 100%;
+  margin: 0 auto clamp(16px,2.5vw,24px) auto;
+  text-align:center;
+  padding: clamp(22px,3vw,32px);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.upload-form.card:hover{
+  transform: translateY(-2px);
+  box-shadow:0 12px 30px rgba(0,0,0,.10);
+}
+
+/* Título de la tarjeta de upload */
+.upload-form.card h2{
+  margin:0 0 12px 0;
+  font-size:1.6rem;
+  font-weight:700;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  background: linear-gradient(90deg,#1ee843,#087a15);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* Input de archivo (en bloque y centrado) */
+.upload-form.card input[type="file"]{
+  display:block;
+  margin: 0 auto 14px auto;
+  width:100%;
+  padding:14px;
+  border:2px dashed #cbd5e1;
+  border-radius:12px;
+  background:#f8fafc;
+  cursor:pointer;
+  transition:border-color .25s ease, background .25s ease;
+}
+.upload-form.card input[type="file"]:hover{
+  border-color:#60a5fa;
+  background:#eff6ff;
+}
+
+/* Botón */
+.upload-form.card button{
+  background: linear-gradient(90deg,#2563eb,#1d4ed8);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  padding:12px 24px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 10px 22px rgba(37,99,235,.28);
+  transition: transform .2s ease, box-shadow .25s ease, filter .2s ease;
+}
+.upload-form.card button:hover{
+  filter:brightness(.98);
+  transform: translateY(-2px);
+  box-shadow:0 14px 28px rgba(37,99,235,.35);
+}
+.upload-form.card button:disabled{
+  opacity:.6; cursor:not-allowed;
+}
+
+/* Mensaje debajo del botón */
+.upload-form.card .message{
+  margin-top:14px;
+  font-size:.95rem;
+  font-weight:500;
+  color:#16a34a;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.upload-form.card .message::before{ content:"✅"; }
+
+/* ===== Sección de resultados: balance y compactación ===== */
+.stats-section{
+  display:grid; grid-template-columns:repeat(12,1fr);
+  align-items:stretch; gap: clamp(12px,2vw,18px);
+  margin-top: clamp(12px,2vw,18px);
+}
+@media (min-width:960px){
+  .chart-card{ grid-column: span 7 }
+  .summary-card{ grid-column: span 5 }
+}
+@media (max-width:959px){
+  .chart-card,.summary-card{ grid-column: span 12 }
+}
+.chart-card{
+  display:grid; grid-template-rows:auto 1fr;
+  min-height:360px;
+}
+.chart-card canvas{
+  width:100% !important; height:auto !important;
+  max-height: clamp(220px,38vh,320px) !important;
+  display:block; margin:0 auto;
+}
+.chart-title{ margin:4px 0 8px; color:#5b6b82; font-weight:700; font-size:.95rem; }
+
+/* Resumen */
+.summary-card{ display:grid; grid-auto-rows:min-content; align-content:start; gap:10px; }
+.kpi-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.kpi{ padding:10px 12px; border-radius:12px; background:linear-gradient(180deg,#fff,#fbfdff); border:1px solid #e8edf4; }
+.kpi .label{ font-size:11px; color:#5b6b82; text-transform:uppercase; letter-spacing:.6px; }
+.kpi .value{ font-size: clamp(16px,2.6vw,20px); font-weight:800; }
+
+/* Tabla */
+.table-title{ margin:8px 0 6px; color:#5b6b82; font-weight:700 }
+.table-wrapper{ overflow:auto; border-radius:16px; border:1px solid #e8edf4; background:#fff }
+.table{ width:100%; border-collapse:separate; border-spacing:0; min-width:780px; font-size:.95rem }
+.table thead th{
+  position:sticky; top:0; z-index:1;
+  background:linear-gradient(180deg,#f8fafc,#f1f5f9);
+  border-bottom:1px solid #e8edf4;
+  text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.6px;
+  color:#64748b; padding:10px 12px;
+}
+.table tbody td{ padding:10px 12px; border-bottom:1px solid #e8edf4 }
+.table tbody tr:nth-child(odd){ background:#fcfeff }
+.table tbody tr:hover{ background:#eef4ff }
+.table td:nth-child(1),
+.table td:nth-child(2),
+.table td:nth-child(5){ white-space:nowrap; }
+
+/* errores */
+.badge{ display:inline-flex; align-items:center; gap:6px; padding:5px 9px; border-radius:9999px; font-size:11px; font-weight:700 }
+.badge--ok{ background:#ecfdf5; color:#166534; border:1px solid #bbf7d0 }
+.badge--no{ background:#fff1f2; color:#b91c1c; border:1px solid #fecdd3 }
+.errors-list{ display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none }
+.errors-list li{ background:#fff1f2; color:#b91c1c; border:1px solid #fecdd3; padding:5px 9px; border-radius:9999px; font-size:11px; font-weight:700 }
+.row-error{ background:#fff7f7 !important }
+
+
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; animation:none !important; }
+}
+
+
+/* ///////////////////// ACOMODO LOS CARDS(RESUMEN,GRAFICA,REPORTE)   /////////////// */
+.stats-section { 
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(12px, 2vw, 18px);
+  margin-top: clamp(12px, 2vw, 18px);
+  margin-bottom: clamp(22px, 3vw, 40px);
+  align-items: start;              
+}
+
+
+
+
+.stats-section > * { 
+  margin: 0 !important;             
+}
+
+.chart-card,
+.summary-card {
+  padding: clamp(16px, 2.2vw, 20px) !important;
+  border-radius: 18px;
+  box-shadow: 0 6px 14px rgba(15,23,42,.07);
+  background: #fff;
+}
+
+.chart-card > *:first-child,
+.summary-card > *:first-child {
+  margin-top: 0 !important;
+}
+
+/* Si tus títulos dentro de cada card tienen margen grande, compactamos */
+.chart-card h2, .chart-card h3,
+.summary-card h2, .summary-card h3 {
+  margin: 0 0 12px 0 !important;
+  line-height: 1.2;
+}
+
+.chart-card canvas,
+.chart-card svg {
+  width: 100% !important;
+  height: auto !important;
+  max-height: clamp(220px, 38vh, 320px) !important;
+  display: block;
+  margin: 0 auto;
+}
+
+.upload-form.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.10);
+}
